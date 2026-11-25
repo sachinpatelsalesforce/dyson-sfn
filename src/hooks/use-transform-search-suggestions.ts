@@ -17,6 +17,7 @@ import { useMemo } from 'react';
 import type { ShopperSearch } from '@/scapi';
 import { searchUrlBuilder } from '@/lib/url';
 import { createCategoryUrlFromLegacyPath, createProductUrl, type SeoUrlContext } from '@/route-paths';
+import { DYSON_MASTER_PRODUCT_IMAGES } from '@/lib/images/dyson-product-images';
 
 // Simple transformation interface for UI purposes only
 interface TransformedSuggestions {
@@ -91,9 +92,17 @@ export function useTransformSearchSuggestions(
                 })
                 .map((product) => {
                     const image = product.image as ShopperSearch.schemas['Image'] | undefined;
-                    // Fall back to Dyson CDN when SFCC returns no image for this product
+                    // When SFCC imports external CDN URLs as images, disBaseLink wraps them in a DIS
+                    // path that DIS can't serve. If link is already absolute (external CDN), use it
+                    // directly. Only prefer disBaseLink for SFCC-hosted images where link is relative.
+                    const isExternalImage = image?.link?.startsWith('http');
+                    const imageUrl = isExternalImage ? image?.link : image?.disBaseLink || image?.link;
+                    // SCAPI returns human-readable master IDs (e.g. "dyson-v15") for master products;
+                    // these are not numeric Dyson SKUs, so a simple `primary/${id}.png` URL 404s.
+                    // Look up the mapped CDN URL first, then fall back to constructing from a numeric ID.
                     const dysonCdnFallback = product.productId
-                        ? `https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/${product.productId}.png`
+                        ? (DYSON_MASTER_PRODUCT_IMAGES[product.productId] ??
+                          `https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/${product.productId}.png`)
                         : undefined;
                     return {
                         name: product.productName || '',
@@ -105,7 +114,7 @@ export function useTransformSearchSuggestions(
                             seoUrlContext
                         ),
                         type: 'product',
-                        image: image?.disBaseLink || image?.link || dysonCdnFallback,
+                        image: imageUrl || dysonCdnFallback,
                         price: product.price,
                         currency: product.currency,
                     };

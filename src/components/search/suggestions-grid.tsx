@@ -75,9 +75,10 @@ const SearchSuggestionsPopup: React.FC<SearchSuggestionsPopupProps> = ({
                             <div className="mb-2">
                                 <div className="w-full relative aspect-[4/3]">
                                     {suggestion.image ? (
-                                        // External CDN URLs (e.g. Dyson's Adobe Scene7) don't support
-                                        // SFCC DIS parameters — bypass DynamicImage and use a plain img.
-                                        suggestion.image.includes('assetsadobe2.com') ? (
+                                        // External CDN URLs (Dyson Adobe Scene7) don't support SFCC DIS
+                                        // ?sw= resize params — render via plain <img>. SFCC DIS URLs go
+                                        // through DynamicImage for format/quality optimisation.
+                                        suggestion.image.startsWith('https://dyson-h.assetsadobe2.com') ? (
                                             <img
                                                 src={suggestion.image}
                                                 alt={suggestion.name || t('productImageAlt')}
