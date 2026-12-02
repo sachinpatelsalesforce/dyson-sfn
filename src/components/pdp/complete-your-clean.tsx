@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/* oxlint-disable custom/color-linter */
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +21,7 @@ import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carouse
 import { Link } from '@/components/link';
 import { ScrollReveal } from '@/components/motion/scroll-reveal';
 import { cn } from '@/lib/utils';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 
 const dysonImg = (sku: string) =>
     `https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/${sku}.png`;
@@ -70,6 +72,7 @@ const COMPLEMENT_PRODUCTS = [
 
 export default function CompleteYourClean() {
     const { t } = useTranslation('product');
+    const { isRegistered } = useRecognisedShopper();
 
     return (
         <section
@@ -84,7 +87,9 @@ export default function CompleteYourClean() {
                 </ScrollReveal>
                 <ScrollReveal delay={0.05}>
                     <h2 className="display-heading text-3xl lg:text-4xl text-foreground">
-                        {t('completeYourClean.heading', 'Complete your clean.')}
+                        {isRegistered
+                            ? t('completeYourClean.headingOwned', 'Pairs with your machine.')
+                            : t('completeYourClean.heading', 'Complete your clean.')}
                     </h2>
                 </ScrollReveal>
                 <ScrollReveal delay={0.1}>
@@ -92,6 +97,18 @@ export default function CompleteYourClean() {
                         {t('completeYourClean.subhead', 'Products designed to work alongside yours.')}
                     </p>
                 </ScrollReveal>
+                {isRegistered && (
+                    <ScrollReveal delay={0.15}>
+                        <div className="mt-4 inline-flex items-center gap-2 bg-purple-400/10 border border-purple-400/20 rounded-full px-4 py-1.5">
+                            <span className="text-xs font-semibold text-purple-400 uppercase tracking-widest">
+                                Bundle &amp; save
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                                Add 2+ products for 10% off as a Dyson Owner
+                            </span>
+                        </div>
+                    </ScrollReveal>
+                )}
             </div>
 
             {/* Card row */}

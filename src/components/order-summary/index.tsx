@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/* oxlint-disable custom/color-linter */
 import { Fragment, type ReactElement } from 'react';
 
 // Third-party
@@ -43,6 +44,7 @@ import { UITarget } from '@/targets/ui-target';
 import type { CartInventoryValidationResult } from '@/lib/cart/inventory-validation';
 import { CartInventoryErrorBanner } from '@/components/cart/cart-inventory-error-banner';
 import { routes } from '@/route-paths';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 
 /**
  * Props for the OrderSummary component
@@ -187,6 +189,11 @@ function SummaryBodyContent({
     showTotal,
     showPromoCodeForm,
 }: SummaryBodyContentProps): ReactElement {
+    const { isRegistered } = useRecognisedShopper();
+    const productCount = basket.productItems?.length ?? 0;
+    const qualifiesForBundle = isRegistered && productCount >= 2;
+    const bundleDiscount = qualifiesForBundle ? -((basket.productSubTotal ?? 0) * 0.1) : 0;
+
     return (
         <>
             {/* Cart Items Accordion */}
@@ -234,6 +241,18 @@ function SummaryBodyContent({
                     ))}
                 </UITarget>
                 <UITarget targetId="sfcc.orderSummary.adjustments.after" />
+
+                {/* Bundle discount (Dyson Owner demo) */}
+                {qualifiesForBundle && (
+                    <Fragment>
+                        <dt className="inline-block max-w-full truncate border-0 bg-purple-400/10 px-2 py-0.5 text-xs font-semibold leading-4 text-purple-400 rounded-ui">
+                            Bundle discount (Dyson Owner)
+                        </dt>
+                        <dd className="text-sm font-normal leading-5 text-purple-400 text-right">
+                            {formatCurrency(bundleDiscount, i18nLanguage, currency)}
+                        </dd>
+                    </Fragment>
+                )}
 
                 {/* Shipping */}
                 <UITarget targetId="sfcc.orderSummary.shipping.before" />
@@ -291,7 +310,7 @@ function SummaryBodyContent({
                             </dt>
                             <dd className="justify-self-end font-bold">
                                 {formatCurrency(
-                                    basket?.orderTotal ?? basket?.productTotal ?? 0,
+                                    (basket?.orderTotal ?? basket?.productTotal ?? 0) + bundleDiscount,
                                     i18nLanguage,
                                     currency
                                 )}

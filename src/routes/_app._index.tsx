@@ -15,6 +15,7 @@
  */
 import { lazy, Suspense } from 'react';
 import { redirect } from 'react-router';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 import type { Route } from './+types/_app._index';
 import { siteContext, resolvePrefix, type SiteContext } from '@salesforce/storefront-next-runtime/site-context';
 import { getConfig } from '@salesforce/storefront-next-runtime/config';
@@ -34,6 +35,7 @@ export const handle = {
     ui: { header: { transparentOnLoad: true } },
 };
 
+const PersonalisedStrip = lazy(() => import('@/components/home/personalised-strip'));
 const GoalCarousel = lazy(() => import('@/components/home/goal-carousel'));
 const BenefitCards = lazy(() => import('@/components/home/benefit-cards'));
 const ProofBand = lazy(() => import('@/components/home/proof-band'));
@@ -96,6 +98,7 @@ export async function loader(args: Route.LoaderArgs): Promise<HomePageData> {
 
 export default function HomePage({ loaderData }: { loaderData: HomePageData }) {
     const { t } = useTranslation('home');
+    const { firstName, ownedProductIds, isRegistered } = useRecognisedShopper();
 
     return (
         <>
@@ -114,6 +117,13 @@ export default function HomePage({ loaderData }: { loaderData: HomePageData }) {
 
             {/* Section 1: Full-bleed hero — no top padding (hero bleed) */}
             <DysonHero />
+
+            {/* Section 1b: Personalised strip — only for recognised (registered) shoppers */}
+            {isRegistered && firstName ? (
+                <Suspense fallback={null}>
+                    <PersonalisedStrip firstName={firstName} ownedProductIds={ownedProductIds} />
+                </Suspense>
+            ) : null}
 
             {/* Section 2: Statement — centred serif headline */}
             <StatementBand />

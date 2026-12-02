@@ -20,6 +20,7 @@ import heroImage from '/images/dyson-hero-v12s.jpg';
 import { cn } from '@/lib/utils';
 import { Link } from '@/components/link';
 import { useNavigate } from '@/hooks/use-navigate';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 import { useConversation } from './use-conversation';
 import { MessageList } from './message-list';
 import { QuickReplies } from './quick-replies';
@@ -28,8 +29,9 @@ export function ShopperAgent({ isOpen, onClose }: { isOpen: boolean; onClose: ()
     const [inputValue, setInputValue] = useState('');
     const scrollRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
+    const { firstName } = useRecognisedShopper();
     const { messages, chips, isTyping, cartCount, selectChip, showDetail, notifyCartAdded, submitText, reset } =
-        useConversation();
+        useConversation(firstName);
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault();

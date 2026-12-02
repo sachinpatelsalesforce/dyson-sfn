@@ -34,8 +34,15 @@ function agentMessages(nodeId: string): Message[] {
 
 const TYPING_DELAY_MS = 2200;
 
-export function useConversation() {
-    const [messages, setMessages] = useState<Message[]>(() => agentMessages(WELCOME_NODE_ID));
+export function useConversation(firstName?: string | null) {
+    const [messages, setMessages] = useState<Message[]>(() => {
+        const base = agentMessages(WELCOME_NODE_ID);
+        if (!firstName || !base.length) return base;
+        const first = base[0];
+        const personalised: Message =
+            first.role === 'agent' ? { ...first, text: `Hi ${firstName}! ${first.text}` } : first;
+        return [personalised, ...base.slice(1)];
+    });
     const [currentNodeId, setCurrentNodeId] = useState(WELCOME_NODE_ID);
     const [isTyping, setIsTyping] = useState(false);
     const [visitedNodeIds, setVisitedNodeIds] = useState<Set<string>>(() => new Set([WELCOME_NODE_ID]));

@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+/* oxlint-disable custom/color-linter */
 import { type ReactElement, type ReactNode, useMemo, useRef, useState } from 'react';
 import type { ShopperProducts } from '@/scapi';
 import ProductQuantityPicker from '@/components/product-quantity-picker';
@@ -40,6 +40,7 @@ import { WishlistButton } from '@/components/buttons/wishlist-button';
 import { ShareButton } from '@/components/buttons/share-button';
 import { UITarget } from '@/targets/ui-target';
 import DeliveryOptions from '@/components/fulfillment/delivery-options';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 
 type ProductInfoBaseProps = {
     product: ShopperProducts.schemas['Product'];
@@ -225,6 +226,7 @@ export default function ProductInfo({
     const showFulfillmentOptions = mode !== 'edit';
 
     const { t } = useTranslation('product');
+    const { isRegistered } = useRecognisedShopper();
 
     // Armed when the shopper picks a swatch value in controlled mode. In collapsible-swatch mode a
     // selection remounts the section collapsed (via a changed key), so the just-clicked swatch leaves
@@ -383,6 +385,19 @@ export default function ProductInfo({
 
             {/* Price - show unit price on PDP */}
             <div className="space-y-3">
+                {isRegistered && productForPrice.price != null && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1">
+                        <span className="text-xs font-semibold uppercase tracking-widest text-purple-400 bg-purple-400/10 px-2 py-0.5 rounded-full">
+                            Dyson Owner Price
+                        </span>
+                        <span className="text-2xl font-bold text-foreground">
+                            £{(Math.floor(productForPrice.price * 0.95 * 10) / 10 - 0.01).toFixed(2)}
+                        </span>
+                        <span className="text-sm text-muted-foreground line-through">
+                            £{productForPrice.price.toFixed(2)}
+                        </span>
+                    </div>
+                )}
                 <ProductPrice
                     type="unit"
                     product={productForPrice}

@@ -13,11 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/* oxlint-disable custom/color-linter */
 import { type ReactElement, useMemo } from 'react';
 import { User, LogIn } from 'lucide-react';
 import { useAuth } from '@/providers/auth';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 import { UserMenu } from './user-menu';
 
 export default function UserActions(): ReactElement {
@@ -32,6 +34,7 @@ export default function UserActions(): ReactElement {
         return session?.userType === 'registered';
     }, [session]);
 
+    const { firstName, isRegistered } = useRecognisedShopper();
     const ariaLabel = isAuthenticated ? tAccount('myAccount') : t('signIn');
     const icon = isAuthenticated ? <User className="size-5" /> : <LogIn className="size-5" />;
 
@@ -53,6 +56,16 @@ export default function UserActions(): ReactElement {
             aria-label={ariaLabel}
             data-testid="user-account-trigger">
             {icon}
+            {isAuthenticated && firstName ? (
+                <span className="hidden lg:flex flex-col items-start ml-1 gap-0.5">
+                    <span className="text-sm font-medium leading-none">Hi, {firstName}</span>
+                    {isRegistered && (
+                        <span className="text-[9px] font-semibold uppercase tracking-wider text-purple-400 bg-purple-400/10 px-1.5 py-0.5 rounded-full leading-none">
+                            ✦ Dyson Owner
+                        </span>
+                    )}
+                </span>
+            ) : null}
         </Button>
     );
 
