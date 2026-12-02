@@ -19,6 +19,7 @@ import type { Route } from './+types/_app.search';
 import type { ShopperSearch } from '@/scapi';
 import { NormalizedApiError } from '@/lib/api/normalized-api-error';
 import { fetchSearchProducts } from '@/lib/api/search.server';
+import { resolveAcsIntent } from '@/lib/acs-demo';
 import { getConfig, useConfig } from '@salesforce/storefront-next-runtime/config';
 import { siteContext, useSite } from '@salesforce/storefront-next-runtime/site-context';
 import { getLogger } from '@/lib/logger.server';
@@ -42,6 +43,7 @@ import {
     getSearchWithoutFiltersParam,
     useFiltersPanelState,
 } from '@/hooks/use-filters-panel-state';
+import { AcsBanner } from '@/components/search/acs-banner';
 
 @PageType({
     name: 'Search Results Page',
@@ -80,6 +82,7 @@ export type SearchPageData = {
     currency: string;
     locale: string;
     initialFiltersOpen?: boolean;
+    _acsDemo?: { intentId: string; contextSentence: string } | null;
 };
 
 /**
@@ -115,6 +118,60 @@ export async function loader(args: Route.LoaderArgs): Promise<SearchPageData> {
     const safeCriticalCount = Math.min(criticalCount, limit);
 
     logger.debug('Search: loader starting', { q, offset, sort, refineCount: refine.length });
+
+    // Fire page fetch and ACS intent resolution in parallel.
+    const pagePromise = fetchPageWithComponentData(args, { pageId: 'search' });
+    const acsPromise = resolveAcsIntent(context, q);
+    void Promise.allSettled([pagePromise, acsPromise]);
+
+    const acsResult = await acsPromise;
+    const pageUrl = buildSeoPageUrl(context, requestUrl);
+
+    if (acsResult) {
+        logger.info('Search: ACS intent matched', {
+            query: q,
+            intentId: acsResult.intentId,
+            hits: acsResult.hits.length,
+        });
+        const syntheticResult = {
+            hits: acsResult.hits,
+            total: acsResult.hits.length,
+            offset: 0,
+            limit: acsResult.hits.length,
+            query: q,
+            sortingOptions: [],
+            refinements: [],
+            searchPhraseSuggestions: [],
+            selectedRefinements: {},
+            selectedSortingOption: '',
+        } as unknown as ShopperSearch.schemas['ProductSearchResult'];
+        const emptyNonCritical = Promise.resolve({
+            hits: [],
+            total: 0,
+            offset: 0,
+            limit: 0,
+            query: q,
+            sortingOptions: [],
+            refinements: [],
+            searchPhraseSuggestions: [],
+            selectedRefinements: {},
+            selectedSortingOption: '',
+        } as unknown as ShopperSearch.schemas['ProductSearchResult']);
+        void Promise.allSettled([emptyNonCritical]);
+        return {
+            searchTerm: q,
+            searchResultCritical: syntheticResult,
+            searchResultNonCritical: emptyNonCritical,
+            page: await pagePromise,
+            pageUrl,
+            refine,
+            currency,
+            locale,
+            initialFiltersOpen,
+            _acsDemo: { intentId: acsResult.intentId, contextSentence: acsResult.contextSentence },
+        };
+    }
+
     const searchResultCriticalPromise = fetchSearchProducts(context, {
         q,
         limit: safeCriticalCount,
@@ -122,9 +179,6 @@ export async function loader(args: Route.LoaderArgs): Promise<SearchPageData> {
         sort,
         refine,
         currency,
-    });
-    const pagePromise = fetchPageWithComponentData(args, {
-        pageId: 'search',
     });
 
     // Observe both concurrent requests immediately so a failure in either request cannot leave the
@@ -134,7 +188,6 @@ export async function loader(args: Route.LoaderArgs): Promise<SearchPageData> {
     const searchResultCritical = await searchResultCriticalPromise;
     logger.info('Search: results loaded', { query: q, total: searchResultCritical.total, offset });
 
-    const pageUrl = buildSeoPageUrl(context, requestUrl);
     const effectiveCriticalCount = searchResultCritical.hits?.length ?? 0;
 
     const searchResultNonCritical = fetchSearchProducts(context, {
@@ -198,6 +251,7 @@ export default function SearchPage({
         currency,
         locale,
         initialFiltersOpen,
+        _acsDemo,
     },
 }: {
     loaderData: SearchPageData;
@@ -374,14 +428,16 @@ export default function SearchPage({
                     <Region className="mb-8" page={page} regionId="searchTopFullWidth" critical={true} />
 
                     <div className="flex flex-col lg:flex-row gap-8">
-                        {/* Filters toggle button - mobile only (above panel) */}
-                        <div className="lg:hidden">
-                            <FiltersButton
-                                onClick={toggleFiltersOpen}
-                                isActive={filtersOpen}
-                                selectedFiltersCount={selectedFiltersCount}
-                            />
-                        </div>
+                        {/* Filters toggle button - mobile only (above panel) — hidden for ACS curated results */}
+                        {!_acsDemo && (
+                            <div className="lg:hidden">
+                                <FiltersButton
+                                    onClick={toggleFiltersOpen}
+                                    isActive={filtersOpen}
+                                    selectedFiltersCount={selectedFiltersCount}
+                                />
+                            </div>
+                        )}
 
                         {/* Category Refinements - toggles visibility on left side */}
                         {filtersOpen && (
@@ -391,19 +447,24 @@ export default function SearchPage({
                         )}
 
                         <div className="flex-grow">
-                            {/* Filters toggle button - desktop only (inside content area) */}
-                            <div className="mb-4 hidden lg:block">
-                                <FiltersButton
-                                    onClick={toggleFiltersOpen}
-                                    isActive={filtersOpen}
-                                    selectedFiltersCount={selectedFiltersCount}
-                                />
-                            </div>
+                            {/* Filters toggle button - desktop only — hidden for ACS curated results */}
+                            {!_acsDemo && (
+                                <div className="mb-4 hidden lg:block">
+                                    <FiltersButton
+                                        onClick={toggleFiltersOpen}
+                                        isActive={filtersOpen}
+                                        selectedFiltersCount={selectedFiltersCount}
+                                    />
+                                </div>
+                            )}
 
                             <ActiveFilters result={searchResultCritical} />
 
                             {/* searchTopContent */}
                             <Region className="mb-8" page={page} regionId="searchTopContent" />
+
+                            {/* ACS contextual banner — shown only when an intent was matched */}
+                            {_acsDemo && <AcsBanner contextSentence={_acsDemo.contextSentence} />}
 
                             <DeferredProductGrid
                                 key={productGridDataKey}
@@ -416,7 +477,7 @@ export default function SearchPage({
                                 errorElement={<ProductGridError />}
                             />
 
-                            {searchResultCritical.total > 1 && (
+                            {!_acsDemo && searchResultCritical.total > 1 && (
                                 <div className="mt-10">
                                     <CategoryPagination
                                         limit={limit}

@@ -51,6 +51,28 @@
         },
         "productRecommendations": {
             "emptyTitle": "Recommandations de produits"
+        },
+        "compare": {
+            "label": "Comparer",
+            "toggleLabel": "Comparer {{name}}",
+            "removeProduct": "Retirer {{name}}",
+            "trayLabel": "Plateau de comparaison de produits",
+            "count": "{{count}} sur {{max}}",
+            "clear": "Effacer",
+            "compareNow": "Comparer",
+            "pageTitle": "Comparer des produits",
+            "heading": "Comparaison de produits",
+            "back": "Retour",
+            "emptyHeading": "Rien a comparer",
+            "emptyBody": "Selectionnez des produits sur une page de categorie pour les comparer ici.",
+            "continueShopping": "Continuer vos achats",
+            "attribute": "Attribut",
+            "price": "Prix",
+            "availability": "Disponibilite",
+            "inStock": "En stock",
+            "outOfStock": "Rupture de stock",
+            "viewProduct": "Voir le produit",
+            "priceFrom": "From"
         }
     },
     "search": {
@@ -1128,8 +1150,8 @@
     },
     "home": {
         "meta": {
-            "title": "Storefront Next : Market Street",
-            "description": "Magasin de mode nouvelle génération"
+            "title": "Dyson | Conçu pour nettoyer en profondeur",
+            "description": "L’aspirateur sans fil le plus puissant de Dyson. Guidé par laser. Autonettoyant. Découvrez le V12s Detect Slim Submarine."
         },
         "featuredProducts": {
             "title": "Produits phare",
@@ -1159,6 +1181,165 @@
                 "title": "Du style pour la vraie vie",
                 "description": "Chez Market Street, nous pensons que la mode doit être décontractée, authentique et accessible. Nos collections sont conçues pour la personne moderne qui apprécie la qualité, la polyvalence et le style intemporel.\n\nDécouvrez des pièces qui bougent avec vous, s’adaptent à votre vie et deviennent la base d’une garde-robe fonctionnelle, tous les jours, partout."
             }
+        },
+        "hero": {
+            "dyson": {
+                "ariaLabel": "Bannière principale",
+                "eyebrow": "Nouvelle arrivée",
+                "heading": "Conçu pour nettoyer en profondeur.",
+                "subhead": "Le V12s Detect Slim Submarine. Guidé par laser. Autonettoyant.",
+                "ctaPrimary": "Acheter maintenant",
+                "ctaSecondary": "Découvrir le fonctionnement",
+                "imageAlt": "Dyson V12s Detect Slim Submarine"
+            }
+        },
+        "statement": {
+            "ariaLabel": "Déclaration",
+            "heading": "Découvrez ce que vous avez toujours manqué.",
+            "body": "Chaque surface. Chaque particule. Les appareils Dyson voient l’invisible pour que vous n’ayez pas à le faire.",
+            "ctaWhy": "Pourquoi Dyson",
+            "ctaHow": "Comment ça marche"
+        },
+        "goalCarousel": {
+            "ariaLabel": "Trouvez votre nettoyage",
+            "heading": "Trouvez votre nettoyage.",
+            "subhead": "Partez de la tâche, pas du modèle.",
+            "guidedPicker": "Sélecteur guidé",
+            "findYourMachine": "Trouvez votre appareil.",
+            "startFinder": "Démarrer le sélecteur →",
+            "goal": {
+                "petHair": "Poils d’animaux",
+                "hardFloors": "Sols durs",
+                "carpets": "Moquettes",
+                "allergies": "Allergies",
+                "smallSpaces": "Petits espaces",
+                "wholeHome": "Toute la maison",
+                "wetDry": "Humide & sec",
+                "quiet": "Nettoyage silencieux"
+            },
+            "goalHeadline": {
+                "petHair": "Poils d’animaux, disparus.",
+                "hardFloors": "Des sols qui brillent.",
+                "carpets": "Nettoyage en profondeur, à chaque fois.",
+                "allergies": "Un air en lequel vous pouvez avoir confiance.",
+                "smallSpaces": "Atteignez chaque recoin.",
+                "wholeHome": "Nettoyez pendant que vous dormez.",
+                "wetDry": "Renversements ? Pas de problème.",
+                "quiet": "Puissant. Silencieux comme un murmure."
+            }
+        },
+        "proof": {
+            "ariaLabel": "Chiffres clés",
+            "eyebrow": "En chiffres",
+            "heading": "Rien ne lui échappe.",
+            "footnote": "* Basé sur la méthode de test ASTM F1977 utilisant des particules de 0,3 micron.",
+            "stat": {
+                "hepa": {
+                    "value": "99,99 %",
+                    "label": "de particules capturées"
+                },
+                "watts": {
+                    "value": "220 AW",
+                    "label": "de puissance d’aspiration"
+                },
+                "modes": {
+                    "value": "5",
+                    "label": "modes de nettoyage"
+                },
+                "run": {
+                    "value": "60 min",
+                    "label": "d’autonomie"
+                }
+            }
+        },
+        "hotspot": {
+            "ariaLabel": "À l’intérieur de l’appareil",
+            "eyebrow": "L’ingénierie, expliquée",
+            "heading": "Chaque détail, délibéré.",
+            "imageAlt": "Dyson V12s Detect Slim Submarine avec annotations",
+            "laser": {
+                "title": "Tête Laser Slim Fluffy",
+                "body": "Le laser vert illumine les particules microscopiques invisibles à l’œil nu."
+            },
+            "filtration": {
+                "title": "Filtration HEPA totale",
+                "body": "La filtration en cinq étapes capture 99,99 % des particules jusqu’à 0,3 micron."
+            },
+            "motor": {
+                "title": "Moteur Hyperdymium",
+                "body": "Tourne à 125 000 tr/min — générant une puissance d’aspiration élevée depuis un moteur léger."
+            },
+            "lcd": {
+                "title": "Écran LCD",
+                "body": "Affichage des performances en temps réel : mode, autonomie et durée de vie du filtre en un coup d’œil."
+            },
+            "submarine": {
+                "title": "Tête humide Submarine",
+                "body": "Le rouleau autonettoyant se lave et se sèche après chaque passage."
+            }
+        },
+        "realHomes": {
+            "ariaLabel": "Vrais foyers",
+            "eyebrow": "Vrais foyers, vrais résultats",
+            "heading": "Par ceux qui l’utilisent chaque jour.",
+            "london": {
+                "quote": "Le laser capte ce que je n’avais jamais vu auparavant.",
+                "name": "Sarah M.",
+                "city": "Londres"
+            },
+            "manchester": {
+                "quote": "Trois chats, un Dyson. Je gagne à chaque fois.",
+                "name": "James K.",
+                "city": "Manchester"
+            },
+            "edinburgh": {
+                "quote": "Je suis retourné en magasin une fois — pour en acheter un pour ma mère.",
+                "name": "Aileen T.",
+                "city": "Édimbourg"
+            }
+        },
+        "care": {
+            "ariaLabel": "Service Dyson",
+            "heading": "Nous sommes là, bien après l’ouverture de la boîte.",
+            "warranty": {
+                "title": "Garantie 2 ans",
+                "body": "Enregistrez votre appareil et nous le protégerons pendant deux ans.",
+                "cta": "S’enregistrer"
+            },
+            "spares": {
+                "title": "Pièces de rechange d’origine",
+                "body": "Seules les pièces d’origine Dyson maintiennent les performances optimales de votre appareil.",
+                "cta": "Acheter des pièces"
+            },
+            "repairs": {
+                "title": "Réparations par des experts",
+                "body": "Nos techniciens sont formés pour réparer tout appareil Dyson, rapidement.",
+                "cta": "Réserver une réparation"
+            }
+        },
+        "modelViewer": {
+            "eyebrow": "Explorer en 3D",
+            "heading": "Technologie de flux d’air sans pale",
+            "subheading": "Le multiplicateur d’air Dyson aspire et amplifie l’air ambiant pour un flux continu et régulier.",
+            "spec": {
+                "amplification": {
+                    "value": "15x",
+                    "label": "Amplification de l’air"
+                },
+                "airflow": {
+                    "value": "365 L/s",
+                    "label": "Débit d’air maximal"
+                },
+                "noise": {
+                    "value": "48 dB",
+                    "label": "Bruit de fonctionnement"
+                },
+                "oscillation": {
+                    "value": "70°",
+                    "label": "Arc d’oscillation"
+                }
+            },
+            "cta": "Acheter les ventilateurs et chauffages"
         }
     },
     "footer": {

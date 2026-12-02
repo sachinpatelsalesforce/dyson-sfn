@@ -42,6 +42,8 @@ import {
 import { getProductRating } from '@/lib/product/product-utils-plp';
 import { uiConfig } from '@/lib/config.ui';
 import { isDesktopViewport, useProductTileContext } from './context';
+import { CompareToggle } from '@/components/compare/compare-toggle';
+import { registerTileImage } from '@/lib/compare';
 import { DeferredWishlistButton } from './deferred-wishlist-button';
 import { useWishlistLoader } from '@/providers/wishlist';
 import { PickupIcon } from '@/components/icons';
@@ -87,6 +89,8 @@ export interface ProductTileProps extends ComponentProps<'div'> {
     showPickupAvailable?: boolean;
     /** Custom quick add button label */
     quickAddLabel?: string;
+    /** Show the compare toggle checkbox on the tile */
+    showCompare?: boolean;
     /**
      * Where the Quick-Add button renders. `'overlay'` (default) keeps the current absolute,
      * hover/focus-revealed control over the image; `'inline'` renders it in-flow at the bottom of the
@@ -130,6 +134,7 @@ const ProductTile = memo(
                 showPickupAvailable = false,
                 quickAddLabel,
                 quickAddPlacement = 'overlay',
+                showCompare = false,
                 topCategoryName,
                 showNavigationArrows: _showNavigationArrows,
                 // Page Designer styling props
@@ -219,6 +224,26 @@ const ProductTile = memo(
             const colorAttributes = variationAttributes.filter(({ id }) => PRODUCT_TILE_SELECTABLE_ATTRIBUTE_ID === id);
             const colorValues = (colorAttributes[0]?.values?.slice(0, maxSwatches) ??
                 []) as DecoratedVariationAttributeValue[];
+
+            // Compute once; registered into the image registry via effect below so the
+            // compare tray can read it even when this memo'd component doesn't re-render.
+            const tileImageUrl = useMemo(() => {
+                if (!product?.productId || !showCompare) return undefined;
+                const groups = product.imageGroups ?? [];
+                const img =
+                    groups.find((g) => g.viewType === 'medium')?.images?.[0] ??
+                    groups.find((g) => g.viewType === 'large')?.images?.[0] ??
+                    groups[0]?.images?.[0] ??
+                    product.image;
+                const url = img?.disBaseLink || img?.link || undefined;
+                return url;
+            }, [product, showCompare]);
+
+            useEffect(() => {
+                if (product?.productId && tileImageUrl) {
+                    registerTileImage(product.productId, tileImageUrl);
+                }
+            }, [product?.productId, tileImageUrl]);
 
             const handleSwatchHover = useCallback(
                 (value: string) => {
@@ -516,6 +541,20 @@ const ProductTile = memo(
                                 data-testid="product-tile-sku">
                                 {t('sku')} {product.productId}
                             </p>
+                        )}
+
+                        {/* Compare toggle */}
+                        {showCompare && product.productId && (
+                            <div className="mb-2">
+                                <CompareToggle
+                                    product={{
+                                        id: product.productId,
+                                        name: productName,
+                                        imageUrl: tileImageUrl,
+                                        price: product.price ?? undefined,
+                                    }}
+                                />
+                            </div>
                         )}
 
                         {/* Star ratings */}

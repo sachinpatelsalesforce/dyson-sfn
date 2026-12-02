@@ -863,6 +863,7 @@ export default function CategoryPage({
                                             category.parentCategoryTree?.find((p) => p.id !== 'root')?.name ??
                                             category.name
                                         }
+                                        showCompare
                                         errorElement={<ProductGridError />}
                                     />
                                 )}

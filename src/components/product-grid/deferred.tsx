@@ -54,6 +54,7 @@ export default function DeferredProductGrid({
     topCategoryName,
     isLoading,
     errorElement,
+    showCompare,
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable,
 }: {
@@ -76,6 +77,7 @@ export default function DeferredProductGrid({
     topCategoryName?: string;
     isLoading?: boolean;
     errorElement?: ReactElement;
+    showCompare?: boolean;
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable?: boolean;
 }): ReactElement {
@@ -100,6 +102,7 @@ export default function DeferredProductGrid({
         handleProductClick,
         topCategoryName,
         isLoading,
+        showCompare,
         // @sfdc-extension-line SFDC_EXT_BOPIS
         showPickupAvailable,
     };

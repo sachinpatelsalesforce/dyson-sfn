@@ -66,6 +66,7 @@ function NonCriticalContent({
     responsiveImageWidths,
     handleProductClick,
     topCategoryName,
+    showCompare,
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable,
 }: {
@@ -74,6 +75,7 @@ function NonCriticalContent({
     responsiveImageWidths: string[];
     handleProductClick?: (product: ProductSearchHit) => void;
     topCategoryName?: string;
+    showCompare?: boolean;
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable?: boolean;
 }) {
@@ -86,6 +88,7 @@ function NonCriticalContent({
                     handleProductClick={handleProductClick}
                     showNavigationArrows
                     topCategoryName={topCategoryName}
+                    showCompare={showCompare}
                     // @sfdc-extension-line SFDC_EXT_BOPIS
                     showPickupAvailable={showPickupAvailable}
                 />
@@ -134,6 +137,7 @@ export default function ProductGrid({
     topCategoryName,
     isLoading = false,
     skeletonCount,
+    showCompare,
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable: showPickupAvailableProp,
 }: {
@@ -155,6 +159,7 @@ export default function ProductGrid({
     topCategoryName?: string;
     isLoading?: boolean;
     skeletonCount?: number;
+    showCompare?: boolean;
     // @sfdc-extension-line SFDC_EXT_BOPIS
     showPickupAvailable?: boolean;
 }): ReactElement {
@@ -197,6 +202,7 @@ export default function ProductGrid({
                                 handleProductClick={handleProductClick}
                                 showNavigationArrows
                                 topCategoryName={topCategoryName}
+                                showCompare={showCompare}
                                 // @sfdc-extension-line SFDC_EXT_BOPIS
                                 showPickupAvailable={showPickupAvailable}
                             />
@@ -210,6 +216,7 @@ export default function ProductGrid({
                         responsiveImageWidths={responsiveImageWidths}
                         handleProductClick={handleProductClick}
                         topCategoryName={topCategoryName}
+                        showCompare={showCompare}
                         // @sfdc-extension-line SFDC_EXT_BOPIS
                         showPickupAvailable={showPickupAvailable}
                     />
@@ -227,6 +234,7 @@ export default function ProductGrid({
                                 handleProductClick={handleProductClick}
                                 showNavigationArrows
                                 topCategoryName={topCategoryName}
+                                showCompare={showCompare}
                                 className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
                                 // @sfdc-extension-line SFDC_EXT_BOPIS
                                 showPickupAvailable={showPickupAvailable}

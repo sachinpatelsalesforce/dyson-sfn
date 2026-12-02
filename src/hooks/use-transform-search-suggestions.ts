@@ -18,6 +18,9 @@ import type { ShopperSearch } from '@/scapi';
 import { searchUrlBuilder } from '@/lib/url';
 import { createCategoryUrlFromLegacyPath, createProductUrl, type SeoUrlContext } from '@/route-paths';
 import { DYSON_MASTER_PRODUCT_IMAGES } from '@/lib/images/dyson-product-images';
+import { matchIntent } from '@/lib/acs-demo/matcher';
+import { INTENTS_BY_ID } from '@/lib/acs-demo/intents';
+import { getProducts } from '@/components/shopper-agent/dyson-catalog';
 
 // Simple transformation interface for UI purposes only
 interface TransformedSuggestions {
@@ -92,11 +95,17 @@ export function useTransformSearchSuggestions(
                 })
                 .map((product) => {
                     const image = product.image as ShopperSearch.schemas['Image'] | undefined;
-                    // When SFCC imports external CDN URLs as images, disBaseLink wraps them in a DIS
-                    // path that DIS can't serve. If link is already absolute (external CDN), use it
-                    // directly. Only prefer disBaseLink for SFCC-hosted images where link is relative.
+                    // SFCC wraps externally-imported CDN URLs inside a DIS path it cannot serve:
+                    //   https://edge.disstg.com/.../v{timestamp}/https://cdn-host/image.png
+                    // Extract the embedded external URL when this pattern is present so that both
+                    // the old suggestions-grid (DynamicImage) and the new overlay (plain <img>) get
+                    // a URL that actually resolves.
+                    const embeddedMatch = image?.disBaseLink?.match(/\/v\d+\/(https?:\/\/.+)$/);
+                    const embeddedCdnUrl = embeddedMatch?.[1];
+                    // If link is already absolute (external CDN), prefer it directly over disBaseLink.
                     const isExternalImage = image?.link?.startsWith('http');
-                    const imageUrl = isExternalImage ? image?.link : image?.disBaseLink || image?.link;
+                    const imageUrl =
+                        embeddedCdnUrl || (isExternalImage ? image?.link : image?.disBaseLink || image?.link);
                     // SCAPI returns human-readable master IDs (e.g. "dyson-v15") for master products;
                     // these are not numeric Dyson SKUs, so a simple `primary/${id}.png` URL 404s.
                     // Look up the mapped CDN URL first, then fall back to constructing from a numeric ID.
@@ -145,9 +154,24 @@ export function useTransformSearchSuggestions(
                 exactMatch: phrase.exactMatch,
             })) || [];
 
+        // ACS: if the query matches a demo intent, replace SCAPI product suggestions
+        // with the curated catalog products so the dropdown is consistent with the results page.
+        const acsMatch = data.searchPhrase ? matchIntent(data.searchPhrase) : null;
+        const acsIntent = acsMatch ? INTENTS_BY_ID.get(acsMatch.intentId) : null;
+        const resolvedProductSuggestions = acsIntent
+            ? getProducts(acsIntent.productIds).map((product) => ({
+                  name: product.name,
+                  link: createProductUrl({ productId: product.sku, slug: product.slug }, seoUrlContext),
+                  type: 'product',
+                  image: product.image,
+                  price: product.price,
+                  currency: product.currency,
+              }))
+            : productSuggestions;
+
         return {
             categorySuggestions,
-            productSuggestions,
+            productSuggestions: resolvedProductSuggestions,
             phraseSuggestions,
             ...(popularSearchSuggestions.length > 0 && { popularSearchSuggestions }),
             ...(recentSearchSuggestions.length > 0 && { recentSearchSuggestions }),

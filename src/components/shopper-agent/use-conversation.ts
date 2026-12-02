@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useRef } from 'react';
 import { SCRIPT, WELCOME_NODE_ID, matchKeywords } from './dyson-script';
 
 export type Message =
@@ -39,6 +39,7 @@ export function useConversation() {
     const [currentNodeId, setCurrentNodeId] = useState(WELCOME_NODE_ID);
     const [isTyping, setIsTyping] = useState(false);
     const [visitedNodeIds, setVisitedNodeIds] = useState<Set<string>>(() => new Set([WELCOME_NODE_ID]));
+    const checkoutHintShown = useRef(false);
 
     const currentNode = SCRIPT[currentNodeId];
 
@@ -72,6 +73,18 @@ export function useConversation() {
 
     const notifyCartAdded = useCallback((productName: string) => {
         setMessages((prev) => [...prev, { role: 'cart-added', productName }]);
+        if (!checkoutHintShown.current) {
+            checkoutHintShown.current = true;
+            setTimeout(() => {
+                setMessages((prev) => [
+                    ...prev,
+                    {
+                        role: 'agent' as const,
+                        text: "Great choice! When you're ready, use the checkout options below — including express checkout with Apple Pay, PayPal, or Google Pay.",
+                    },
+                ]);
+            }, 700);
+        }
     }, []);
 
     const submitText = useCallback((text: string) => {
@@ -106,6 +119,7 @@ export function useConversation() {
         setCurrentNodeId(WELCOME_NODE_ID);
         setIsTyping(false);
         setVisitedNodeIds(new Set([WELCOME_NODE_ID]));
+        checkoutHintShown.current = false;
     }, []);
 
     return { messages, chips, isTyping, cartCount, selectChip, showDetail, notifyCartAdded, submitText, reset };

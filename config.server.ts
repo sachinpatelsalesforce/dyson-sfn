@@ -753,6 +753,7 @@ export default defineConfig<Config>(
                         directives: {
                             ...defaultCspDirectives,
                             'img-src': [...(defaultCspDirectives['img-src'] ?? []), 'https://dyson-h.assetsadobe2.com'],
+                            'media-src': ["'self'"],
                         },
                     },
                 },

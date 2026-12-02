@@ -117,6 +117,7 @@ export const routes = {
     maintenance: '/maintenance',
     logout: '/logout',
     componentPreview: '/preview/component',
+    compare: '/compare',
 } as const;
 
 /**

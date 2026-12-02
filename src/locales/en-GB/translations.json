@@ -70,6 +70,28 @@
         },
         "productRecommendations": {
             "emptyTitle": "Product Recommendations"
+        },
+        "compare": {
+            "label": "Compare",
+            "toggleLabel": "Compare {{name}}",
+            "removeProduct": "Remove {{name}}",
+            "trayLabel": "Product comparison tray",
+            "count": "{{count}} of {{max}} selected",
+            "clear": "Clear",
+            "compareNow": "Compare now",
+            "pageTitle": "Compare Products",
+            "heading": "Product comparison",
+            "back": "Back",
+            "emptyHeading": "Nothing to compare",
+            "emptyBody": "Select products from any category page to compare them here.",
+            "continueShopping": "Continue shopping",
+            "attribute": "Attribute",
+            "price": "Price",
+            "availability": "Availability",
+            "inStock": "In stock",
+            "outOfStock": "Out of stock",
+            "viewProduct": "View product",
+            "priceFrom": "From"
         }
     },
     "search": {
@@ -1642,6 +1664,30 @@
                     "imageAlt": "New arrivals collection"
                 }
             }
+        },
+        "modelViewer": {
+            "eyebrow": "Explore in 3D",
+            "heading": "Bladeless airflow technology",
+            "subheading": "Dyson's Air Multiplier draws in and amplifies surrounding air for smooth, uninterrupted flow.",
+            "spec": {
+                "amplification": {
+                    "value": "15x",
+                    "label": "Air amplification"
+                },
+                "airflow": {
+                    "value": "365 L/s",
+                    "label": "Max airflow"
+                },
+                "noise": {
+                    "value": "48 dB",
+                    "label": "Operating noise"
+                },
+                "oscillation": {
+                    "value": "70°",
+                    "label": "Oscillation arc"
+                }
+            },
+            "cta": "Shop fans & heaters"
         }
     },
     "footer": {

@@ -50,6 +50,28 @@
         },
         "productRecommendations": {
             "emptyTitle": "おすすめ商品"
+        },
+        "compare": {
+            "label": "比較",
+            "toggleLabel": "{{name}}を比較",
+            "removeProduct": "{{name}}を削除",
+            "trayLabel": "商品比較トレイ",
+            "count": "{{max}}件中{{count}}件選択",
+            "clear": "クリア",
+            "compareNow": "今すぐ比較",
+            "pageTitle": "商品比較",
+            "heading": "商品比較",
+            "back": "戻る",
+            "emptyHeading": "比較するものがありません",
+            "emptyBody": "カテゴリページから商品を選択して比較できます。",
+            "continueShopping": "ショッピングを続ける",
+            "attribute": "属性",
+            "price": "価格",
+            "availability": "在庫状況",
+            "inStock": "在庫あり",
+            "outOfStock": "在庫切れ",
+            "viewProduct": "商品を見る",
+            "priceFrom": "From"
         }
     },
     "search": {
@@ -1127,7 +1149,8 @@
     },
     "home": {
         "meta": {
-            "description": "次世代のファッションストア"
+            "title": "Dyson | 深くクリーンにするために作られた",
+            "description": "Dysonで最もパワフルなコードレス掃除機。レーザーガイド付き。自己洗浄機能付き。V12s Detect Slim Submarineをお買い求めください。"
         },
         "featuredProducts": {
             "title": "おすすめ商品",
@@ -1157,6 +1180,165 @@
                 "title": "日常に寄り添うスタイル",
                 "description": "Market Street では、ファッションは気負わず、自分らしく、誰もが楽しめるものであるべきだと考えています。私たちのコレクションは、品質、多用途性、そして時代を超えて愛されるスタイルを大切にする現代的な一人ひとりのためにデザインされています。\n\n動きに寄り添い、暮らしになじみ、いつでもどこでも活躍するワードローブの土台となるアイテムをご覧ください。"
             }
+        },
+        "hero": {
+            "dyson": {
+                "ariaLabel": "ヒーロー",
+                "eyebrow": "新登場",
+                "heading": "深くクリーンにするために作られた。",
+                "subhead": "V12s Detect Slim Submarine。レーザーガイド付き。自己洗浄機能付き。",
+                "ctaPrimary": "今すぐ購入",
+                "ctaSecondary": "仕組みを見る",
+                "imageAlt": "Dyson V12s Detect Slim Submarine"
+            }
+        },
+        "statement": {
+            "ariaLabel": "ステートメント",
+            "heading": "今まで見逃していたものを見てください。",
+            "body": "あらゆる表面。あらゆる粒子。Dysonの機器は、あなたが見えないものを見ます。",
+            "ctaWhy": "なぜDysonか",
+            "ctaHow": "仕組み"
+        },
+        "goalCarousel": {
+            "ariaLabel": "あなたのクリーンを見つける",
+            "heading": "あなたのクリーンを見つけてください。",
+            "subhead": "モデルではなく、用途から始める。",
+            "guidedPicker": "ガイド付き選択",
+            "findYourMachine": "あなたの機器を見つけてください。",
+            "startFinder": "ファインダーを開始 →",
+            "goal": {
+                "petHair": "ペットの毛",
+                "hardFloors": "フローリング",
+                "carpets": "カーペット",
+                "allergies": "アレルギー",
+                "smallSpaces": "狭いスペース",
+                "wholeHome": "家全体",
+                "wetDry": "汿拭き・乾拭き",
+                "quiet": "静かな掃除"
+            },
+            "goalHeadline": {
+                "petHair": "ペットの毛、捧滕。",
+                "hardFloors": "輝くフロア。",
+                "carpets": "毎回、徹底的なクリーン。",
+                "allergies": "信頼できる空気。",
+                "smallSpaces": "あらゆる角に届く。",
+                "wholeHome": "眠っている間に掃除。",
+                "wetDry": "こぼれた？問題なし。",
+                "quiet": "パワフル。静音設計。"
+            }
+        },
+        "proof": {
+            "ariaLabel": "数字で見る",
+            "eyebrow": "数字で見る",
+            "heading": "何も見逃さない。",
+            "footnote": "* ASTM F1977試験方法（0.3ミクロン粒子使用）に基づく。",
+            "stat": {
+                "hepa": {
+                    "value": "99.99%",
+                    "label": "の粒子を捕集"
+                },
+                "watts": {
+                    "value": "220AW",
+                    "label": "の吸引力"
+                },
+                "modes": {
+                    "value": "5",
+                    "label": "の清掃モード"
+                },
+                "run": {
+                    "value": "60分",
+                    "label": "の運転時間"
+                }
+            }
+        },
+        "hotspot": {
+            "ariaLabel": "機器の内部",
+            "eyebrow": "エンジニアリング、解説",
+            "heading": "すべての細部に意図がある。",
+            "imageAlt": "機能説明付きのDyson V12s Detect Slim Submarine",
+            "laser": {
+                "title": "レーザースリムフラフィヘッド",
+                "body": "グリーンレーザーが肉眼では見えない微細な粒子を照らし出します。"
+            },
+            "filtration": {
+                "title": "全機体HEPAフィルトレーション",
+                "body": "5段階ろ過システムが0.3ミクロンまでの粒子の99.99%を捕集します。"
+            },
+            "motor": {
+                "title": "ハイパーダイミアムモーター",
+                "body": "最大125,000rpmで回転し、軽量モーターから強力な吸引力を生み出します。"
+            },
+            "lcd": {
+                "title": "LCDスクリーン",
+                "body": "リアルタイムのパフォーマンス表示：モード、運転時間、フィルター寿命が一目でわかります。"
+            },
+            "submarine": {
+                "title": "サブマリン汿拭きヘッド",
+                "body": "自己洗浄ローラーが毎回のパス後に自動で洗浄・乾燥します。"
+            }
+        },
+        "realHomes": {
+            "ariaLabel": "実際のお宅",
+            "eyebrow": "実際のお宅、本当の効果",
+            "heading": "毎日使っている方々の声。",
+            "london": {
+                "quote": "レーザーが今まで見えなかったものを拾い上げます。",
+                "name": "Sarah M.",
+                "city": "ロンドン"
+            },
+            "manchester": {
+                "quote": "猫3匹、Dyson1台。毎回私の勝ちです。",
+                "name": "James K.",
+                "city": "マンチェスター"
+            },
+            "edinburgh": {
+                "quote": "お店に戻ったのは一度だけ—お母さんのために買うために。",
+                "name": "Aileen T.",
+                "city": "エジンバラ"
+            }
+        },
+        "care": {
+            "ariaLabel": "Dysonサポート",
+            "heading": "算を開けた後も、ずっと一緒に。",
+            "warranty": {
+                "title": "2年間保証",
+                "body": "機器を登録すると、2年間保護します。",
+                "cta": "今すぐ登録"
+            },
+            "spares": {
+                "title": "純正スペアパーツ",
+                "body": "Dyson純正パーツのみが機器の最高のパフォーマンスを維持します。",
+                "cta": "パーツを購入"
+            },
+            "repairs": {
+                "title": "エキスパート修理",
+                "body": "エンジニアはあらゆるDyson製品を迅速に修理するよう訓練されています。",
+                "cta": "修理を予約"
+            }
+        },
+        "modelViewer": {
+            "eyebrow": "3Dで探索",
+            "heading": "羽根のない気流テクノロジー",
+            "subheading": "Dysonのエアマルチプライヤーは周囲の空気を吸い込み、増幅させて、スムーズな連続気流を生み出します。",
+            "spec": {
+                "amplification": {
+                    "value": "15倍",
+                    "label": "空気増幅"
+                },
+                "airflow": {
+                    "value": "365 L/s",
+                    "label": "最大風量"
+                },
+                "noise": {
+                    "value": "48 dB",
+                    "label": "動作音"
+                },
+                "oscillation": {
+                    "value": "70°",
+                    "label": "首振り角度"
+                }
+            },
+            "cta": "敷風機・ヒーターを見る"
         }
     },
     "footer": {

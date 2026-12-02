@@ -37,6 +37,7 @@ export const handle = {
 const GoalCarousel = lazy(() => import('@/components/home/goal-carousel'));
 const BenefitCards = lazy(() => import('@/components/home/benefit-cards'));
 const ProofBand = lazy(() => import('@/components/home/proof-band'));
+const ProductModelViewer = lazy(() => import('@/components/home/product-model-viewer'));
 const HotspotDiagram = lazy(() => import('@/components/home/hotspot-diagram'));
 const RealHomes = lazy(() => import('@/components/home/real-homes'));
 const CareCta = lazy(() => import('@/components/home/care-cta'));
@@ -132,10 +133,17 @@ export default function HomePage({ loaderData }: { loaderData: HomePageData }) {
                 <ProofBand />
             </Suspense>
 
-            {/* Section 5: Engineering hotspot diagram */}
-            <Suspense fallback={<div className="h-96 bg-panel" />}>
-                <HotspotDiagram />
+            {/* Section 4b: 3D product model viewer — z-10 + -mb-32 overlaps section below */}
+            <Suspense fallback={<div className="h-[560px] bg-[#0d0e14]" />}>
+                <ProductModelViewer />
             </Suspense>
+
+            {/* Section 5: Engineering hotspot diagram — sits behind the 3D viewer overlap */}
+            <div className="relative z-0 pt-48">
+                <Suspense fallback={<div className="h-96 bg-panel" />}>
+                    <HotspotDiagram />
+                </Suspense>
+            </div>
 
             {/* Section 6: Real homes testimonials */}
             <Suspense fallback={<div className="h-80 bg-background" />}>

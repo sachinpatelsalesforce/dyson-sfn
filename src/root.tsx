@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { type PropsWithChildren, useEffect, useMemo, useRef } from 'react';
+import { type PropsWithChildren, lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 
 // React Router
 import {
@@ -103,6 +103,8 @@ import { correlationContext } from '@/lib/correlation';
 import { AppToaster } from '@/components/toast';
 import { TrackingConsentBanner } from '@/components/tracking-consent-banner';
 import CimulateAgent, { isCimulateEnabled, resolveShopperAgentConfig } from '@/components/cimulate';
+import { CompareProvider } from '@/lib/compare';
+const CompareTray = lazy(() => import('@/components/compare/compare-tray'));
 
 // Hooks
 import { useExecutePendingAction } from '@/hooks/use-execute-pending-action';
@@ -118,6 +120,7 @@ import { buildSeoMetaDescriptors } from '@/utils/seo';
 
 // Assets
 import favicon from '/favicon.ico';
+import faviconSvg from '/favicon.svg?url';
 
 // Fonts
 import { primaryFont } from '@/lib/fonts';
@@ -344,6 +347,7 @@ export function Layout({ children }: PropsWithChildren) {
         <html lang={lang} dir={dir}>
             <head>
                 <meta charSet="utf-8" />
+                <link rel="icon" type="image/svg+xml" href={faviconSvg} />
                 <link rel="icon" type="image/x-icon" href={favicon} />
                 {appConfig?.links?.preconnect?.map((origin: string) => (
                     <link key={origin} rel="preconnect" href={origin} />
@@ -743,6 +747,7 @@ export default function App({
                 [AuthProvider, { value: clientAuth, siteId: site.id }],
                 [BasketProvider, { snapshot: basketSnapshot }],
                 [CorrelationProvider, { value: correlationId }],
+                [CompareProvider, {}],
                 // @sfdc-extension-block-start SFDC_EXT_STORE_LOCATOR
                 [StoreLocatorProvider, { selectedStoreInfo }],
                 // @sfdc-extension-block-end SFDC_EXT_STORE_LOCATOR
@@ -811,6 +816,11 @@ export default function App({
             )}
             {shopperAgentEnabled && shopperAgentDisabledByRoute && (
                 <style>{'.commerce-client-shopper-agent{display:none !important;}'}</style>
+            )}
+            {typeof window !== 'undefined' && (
+                <Suspense fallback={null}>
+                    <CompareTray />
+                </Suspense>
             )}
         </ComposeProviders>
     );
