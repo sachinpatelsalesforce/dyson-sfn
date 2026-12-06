@@ -30,6 +30,8 @@ import type { CustomerOrdersResult } from '@/lib/api/order.server';
 import { UITarget } from '@/targets/ui-target';
 import { RateRecentPurchasesCard } from '@/components/account/account-overview/rate-recent-purchases-card';
 import { routes, routeHref } from '@/route-paths';
+import { RegisteredProducts } from '@/components/account/registered-products';
+import { useRecognisedShopper } from '@/hooks/use-recognised-shopper';
 
 type Customer = ShopperCustomers.schemas['Customer'];
 
@@ -281,10 +283,13 @@ export function RecentOrdersSectionSkeleton(): ReactElement {
  * - Quick Links to key account sections
  */
 export function AccountOverview({ customer, ordersPromise, recommendationsSlot }: AccountOverviewProps): ReactElement {
+    const { ownedProductIds, isRegistered } = useRecognisedShopper();
+
     return (
         <div className="space-y-5">
             <WelcomeSection customer={customer} />
             <UITarget targetId="sfcc.myAccount.loyalty.summary" />
+            {isRegistered && <RegisteredProducts ownedProductIds={ownedProductIds} />}
             {ordersPromise && <AccountOverviewOrdersAwait ordersPromise={ordersPromise} />}
             <UITarget targetId="sfcc.myAccount.reviews.pending" />
             {recommendationsSlot}

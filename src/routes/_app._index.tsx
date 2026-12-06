@@ -35,11 +35,11 @@ export const handle = {
     ui: { header: { transparentOnLoad: true } },
 };
 
+const EarlyAccessBanner = lazy(() => import('@/components/home/early-access-banner'));
 const PersonalisedStrip = lazy(() => import('@/components/home/personalised-strip'));
 const GoalCarousel = lazy(() => import('@/components/home/goal-carousel'));
 const BenefitCards = lazy(() => import('@/components/home/benefit-cards'));
 const ProofBand = lazy(() => import('@/components/home/proof-band'));
-const ProductModelViewer = lazy(() => import('@/components/home/product-model-viewer'));
 const HotspotDiagram = lazy(() => import('@/components/home/hotspot-diagram'));
 const RealHomes = lazy(() => import('@/components/home/real-homes'));
 const CareCta = lazy(() => import('@/components/home/care-cta'));
@@ -118,7 +118,14 @@ export default function HomePage({ loaderData }: { loaderData: HomePageData }) {
             {/* Section 1: Full-bleed hero — no top padding (hero bleed) */}
             <DysonHero />
 
-            {/* Section 1b: Personalised strip — only for recognised (registered) shoppers */}
+            {/* Section 1b: Owner early access — only for recognised (registered) shoppers */}
+            {isRegistered && firstName ? (
+                <Suspense fallback={null}>
+                    <EarlyAccessBanner firstName={firstName} />
+                </Suspense>
+            ) : null}
+
+            {/* Section 1c: Personalised strip — only for recognised (registered) shoppers */}
             {isRegistered && firstName ? (
                 <Suspense fallback={null}>
                     <PersonalisedStrip firstName={firstName} ownedProductIds={ownedProductIds} />
@@ -143,13 +150,8 @@ export default function HomePage({ loaderData }: { loaderData: HomePageData }) {
                 <ProofBand />
             </Suspense>
 
-            {/* Section 4b: 3D product model viewer — z-10 + -mb-32 overlaps section below */}
-            <Suspense fallback={<div className="h-[560px] bg-[#0d0e14]" />}>
-                <ProductModelViewer />
-            </Suspense>
-
-            {/* Section 5: Engineering hotspot diagram — sits behind the 3D viewer overlap */}
-            <div className="relative z-0 pt-48">
+            {/* Section 5: Engineering hotspot diagram */}
+            <div className="relative z-0">
                 <Suspense fallback={<div className="h-96 bg-panel" />}>
                     <HotspotDiagram />
                 </Suspense>

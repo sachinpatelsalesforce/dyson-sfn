@@ -18,6 +18,7 @@ import { ApiError, type ShopperCustomers, type ShopperOrders, type ShopperProduc
 import { createApiClients } from '@/lib/api-clients.server';
 import { siteContext, type SiteContext } from '@salesforce/storefront-next-runtime/site-context';
 import { findImageGroupBy } from '@/lib/product/image-groups-utils';
+import { DYSON_MASTER_PRODUCT_IMAGES } from '@/lib/images/dyson-product-images';
 import { getLogger } from '@/lib/logger.server';
 import { getOrderFulfillmentStatus, getOrderReturnStatus, resolveOrderStatus } from '@/lib/order/status';
 import { isOrderCancelled } from '@/lib/order-management/cancel';
@@ -258,10 +259,17 @@ export function transformOrderForList(
                 : undefined;
         const productName = (product?.name ?? scapiLineName)?.trim() || undefined;
 
+        // Prefer external CDN URLs; SFCC catalog placeholder images are relative/instance paths.
+        const isExternalUrl = image?.link?.startsWith('https://dyson-h') || false;
+        const imageUrl = isExternalUrl
+            ? image?.link
+            : (DYSON_MASTER_PRODUCT_IMAGES[productId] ??
+              `https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/products/primary/${productId}.png`);
+
         return {
             productId,
             quantity: item.quantity ?? 1,
-            imageUrl: image?.link,
+            imageUrl,
             imageAlt,
             productName,
         };
