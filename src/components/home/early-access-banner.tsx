@@ -42,9 +42,9 @@ export default function EarlyAccessBanner({ firstName }: EarlyAccessBannerProps)
                 style={{ background: 'radial-gradient(circle, #7c3aed 0%, transparent 70%)' }}
             />
 
-            <div className="section-container relative z-10 flex flex-col md:flex-row items-center gap-8 py-10 md:py-12">
+            <div className="section-container relative z-10 flex flex-col md:flex-row items-center gap-6 py-8">
                 {/* Text side */}
-                <div className="flex-1 space-y-5">
+                <div className="flex-1 space-y-4">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/10 px-3 py-1">
                         <Lock className="size-3 text-purple-400" aria-hidden />
@@ -92,11 +92,11 @@ export default function EarlyAccessBanner({ firstName }: EarlyAccessBannerProps)
                 </div>
 
                 {/* Product image */}
-                <div className="relative flex-shrink-0 flex items-center justify-center w-80 h-72 md:w-[420px] md:h-80">
+                <div className="relative flex-shrink-0 flex items-center justify-center w-full md:w-[520px] md:h-96 overflow-hidden rounded-lg">
                     <img
                         src={LAUNCH_PRODUCT.image}
                         alt={LAUNCH_PRODUCT.name}
-                        className="relative z-10 h-full w-full object-contain drop-shadow-2xl"
+                        className="relative z-10 h-full w-full object-cover drop-shadow-2xl"
                         loading="lazy"
                     />
                 </div>

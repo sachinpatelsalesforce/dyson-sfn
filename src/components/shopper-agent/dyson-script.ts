@@ -31,6 +31,7 @@ export const SCRIPT: Record<string, ConversationNode> = {
             { label: 'Shop hair care', nextId: 'hair-welcome' },
             { label: 'Shop air purifiers', nextId: 'air-welcome' },
             { label: 'Dyson Zone™ headphones', nextId: 'recommend-headphones' },
+            { label: 'Track my order', nextId: 'order-tracking' },
         ],
     },
 
@@ -281,9 +282,18 @@ export const SCRIPT: Record<string, ConversationNode> = {
             { label: 'Start over', nextId: 'welcome' },
         ],
     },
+
+    'order-tracking': {
+        id: 'order-tracking',
+        messages: [
+            "Sure, I can help with that! Please type your order number (e.g. 00000203) and I'll look it up right away.",
+        ],
+        chips: [],
+    },
 };
 
 export const WELCOME_NODE_ID = 'welcome';
+export const ORDER_TRACKING_NODE_ID = 'order-tracking';
 
 const KEYWORD_RULES: Array<{ keywords: string[]; nodeId: string }> = [
     { keywords: ['pet', 'pets', 'dog', 'cat', 'fur', 'animal hair'], nodeId: 'recommend-pets-cordless' },
@@ -298,6 +308,7 @@ const KEYWORD_RULES: Array<{ keywords: string[]; nodeId: string }> = [
     { keywords: ['purifier', 'air quality', 'allergen', 'pollution', 'formaldehyde', 'hepa'], nodeId: 'air-welcome' },
     { keywords: ['heater', 'heating', 'warm', 'hot cool'], nodeId: 'recommend-air-hot-cool' },
     { keywords: ['headphone', 'zone', 'audio', 'music', 'noise cancel', 'earphone'], nodeId: 'recommend-headphones' },
+    { keywords: ['order', 'track', 'delivery', 'dispatch', 'shipping', 'parcel', 'where is my'], nodeId: 'order-tracking' },
 ];
 
 export function matchKeywords(input: string): string | null {

@@ -13,14 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { useState, useCallback, useMemo, useRef } from 'react';
-import { SCRIPT, WELCOME_NODE_ID, matchKeywords } from './dyson-script';
+import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { useFetcher } from 'react-router';
+import { SCRIPT, WELCOME_NODE_ID, ORDER_TRACKING_NODE_ID, matchKeywords } from './dyson-script';
+import type { OrderStatusResult } from '@/routes/resource.order-status';
 
 export type Message =
     | { role: 'agent'; text: string; productSkus?: string[] }
     | { role: 'user'; text: string }
     | { role: 'detail'; sku: string }
-    | { role: 'cart-added'; productName: string };
+    | { role: 'cart-added'; productName: string }
+    | { role: 'order-status'; data: OrderStatusResult };
 
 function agentMessages(nodeId: string): Message[] {
     const node = SCRIPT[nodeId];
@@ -47,6 +50,26 @@ export function useConversation(firstName?: string | null) {
     const [isTyping, setIsTyping] = useState(false);
     const [visitedNodeIds, setVisitedNodeIds] = useState<Set<string>>(() => new Set([WELCOME_NODE_ID]));
     const checkoutHintShown = useRef(false);
+    const orderFetcher = useFetcher<OrderStatusResult>();
+    const orderLookupPending = useRef(false);
+
+    // When order lookup completes, inject result message and return to welcome
+    useEffect(() => {
+        if (!orderLookupPending.current) return;
+        if (orderFetcher.state !== 'idle') return;
+        orderLookupPending.current = false;
+        const data = orderFetcher.data;
+        if (!data) return;
+        setIsTyping(false);
+        setMessages((prev) => [...prev, { role: 'order-status', data }]);
+        if (data.ok) {
+            setMessages((prev) => [
+                ...prev,
+                { role: 'agent', text: 'Is there anything else I can help you with?' },
+            ]);
+        }
+        setCurrentNodeId(WELCOME_NODE_ID);
+    }, [orderFetcher.state, orderFetcher.data]);
 
     const currentNode = SCRIPT[currentNodeId];
 
@@ -94,32 +117,45 @@ export function useConversation(firstName?: string | null) {
         }
     }, []);
 
-    const submitText = useCallback((text: string) => {
-        const trimmed = text.trim();
-        if (!trimmed) return;
-        setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
-        setIsTyping(true);
-        const matchedId = matchKeywords(trimmed);
-        setTimeout(() => {
-            if (matchedId) {
-                setMessages((prev) => [...prev, ...agentMessages(matchedId)]);
-                setCurrentNodeId(matchedId);
-                setVisitedNodeIds((prev) => new Set([...prev, matchedId]));
-            } else {
-                setMessages((prev) => [
-                    ...prev,
-                    {
-                        role: 'agent',
-                        text: "I'm not sure about that — here's what I can help you with:",
-                        productSkus: undefined,
-                    },
-                    ...agentMessages(WELCOME_NODE_ID),
-                ]);
-                setCurrentNodeId(WELCOME_NODE_ID);
+    const submitText = useCallback(
+        (text: string) => {
+            const trimmed = text.trim();
+            if (!trimmed) return;
+            setMessages((prev) => [...prev, { role: 'user', text: trimmed }]);
+
+            // If we're waiting for an order number, treat input as the order number
+            if (currentNodeId === ORDER_TRACKING_NODE_ID) {
+                const orderNo = trimmed.replace(/^#/, '');
+                setIsTyping(true);
+                orderLookupPending.current = true;
+                orderFetcher.load(`/resource/order-status?orderNo=${encodeURIComponent(orderNo)}`);
+                return;
             }
-            setIsTyping(false);
-        }, TYPING_DELAY_MS);
-    }, []);
+
+            setIsTyping(true);
+            const matchedId = matchKeywords(trimmed);
+            setTimeout(() => {
+                if (matchedId) {
+                    setMessages((prev) => [...prev, ...agentMessages(matchedId)]);
+                    setCurrentNodeId(matchedId);
+                    setVisitedNodeIds((prev) => new Set([...prev, matchedId]));
+                } else {
+                    setMessages((prev) => [
+                        ...prev,
+                        {
+                            role: 'agent',
+                            text: "I'm not sure about that — here's what I can help you with:",
+                            productSkus: undefined,
+                        },
+                        ...agentMessages(WELCOME_NODE_ID),
+                    ]);
+                    setCurrentNodeId(WELCOME_NODE_ID);
+                }
+                setIsTyping(false);
+            }, TYPING_DELAY_MS);
+        },
+        [currentNodeId, orderFetcher]
+    );
 
     const reset = useCallback(() => {
         setMessages(agentMessages(WELCOME_NODE_ID));
