@@ -1,0 +1,333 @@
+<!--- TEMPLATENAME: test.isml --->
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>${Resource.msg('page.setting.title', 'avatax_constant', 'Avalara | Avalara settings')}</title>
+
+	<link rel="stylesheet" href="${URLUtils.staticURL('/css/settings.css')}">
+	<link rel="stylesheet"
+		href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+
+	<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+
+	<isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+	<isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+</head>
+
+<isdecorate template="application/MenuFrame">
+	<iscontent type="text/html" charset="UTF-8" />
+	<isinclude template="inc/Modules" />
+
+	<isset name="TOP_URL"
+		value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', pdict.CurrentMenuItemId)}"
+		scope="page" />
+	<isbreadcrumb name1="${pdict.mainmenuname}" url1="${TOP_URL}" name2="${pdict.menuname}" />
+
+	<div id="main-pane" class="main-pane" data-ajax="false" data-img="${URLUtils.staticURL('/icons/spinner.gif')}">
+		<input type="hidden" id="avatax-csrf" name="${dw.web.CSRFProtection.getTokenName()}" value="${dw.web.CSRFProtection.generateToken()}" />
+
+		<!-- errors -->
+		<isif condition="${pdict.errormsg}">
+			<!-- or any other useful error condition -->
+			<table border="0" cellspacing="0" cellpadding="4" width="100%" class="error_box n s e w">
+				<tr valign="top">
+					<td class="error_icon top e">
+						<img src="${URLUtils.webRoot()}/images/error.gif" width="16" height="15" alt="" border="0" />
+					</td>
+					<td class="error top" width="100%">
+						<p>
+							${Resource.msg('label.error', 'avatax_constant', 'Error:')}
+							<isprint value="${pdict.errormsg}" />
+							<br />
+						</p>
+					</td>
+				</tr>
+			</table>
+		</isif>
+
+		<table border="0" cellpadding="0" cellspacing="0" width="100%">
+			<tr>
+				<td width="100%" class="w e s table_title">${Resource.msg('page.setting.header', 'avatax_constant', 'Avalara settings')}</td>
+			</tr>
+
+			<tr>
+				<td class="w e s">
+					<img src="/on/demandware.static/Sites-Site/-/default/vbb6ced9dcf76be8340a5f0be590d1bfce47e377f/images/space.gif"
+						width="1" height="2" alt="" border="0">
+				</td>
+			</tr>
+
+			<tr>
+				<td valign="top" class="table_title_description w e s">
+					<p>${Resource.msg('page.setting.header.description.d1', 'avatax_constant', 'The following settings are used for tax calculation.')}</p>
+					<p><b>${Resource.msg('page.setting.header.description.d2', 'avatax_constant', 'NOTE')}</b>${Resource.msg('page.setting.header.description.d3', 'avatax_constant', ' - View additional cartridge settings in Avalara.')}</p>
+					
+				</td>
+			</tr>
+		</table>
+
+		<div id="tabs" class="tabs">
+			<ul>
+				<li>
+					<a href="#settings-div">
+						<span>${Resource.msg('page.setting.tab.title.setting', 'avatax_constant', 'Account settings')}</span>
+					</a>
+				</li>
+				<li>
+					<a href="#fragment-3">
+						<span>${Resource.msg('page.setting.tab.title.services', 'avatax_constant', 'Utilities')}</span>
+					</a>
+				</li>
+				<li>
+					<a href="#business-licenses-div">
+						<span>${Resource.msg('page.setting.tab.title.BusinessLicenses', 'avatax_constant', 'Tax registrations')}</span>
+					</a>
+				</li>
+			</ul>
+
+			<div id="account-settings" class="container">
+			<div id="settings-div">
+				<form id="settings-form" class="settings-form form" data-url="${URLUtils.url('AVSettings-Save')}" spellcheck="false">
+					<table id="main-table" class="main-table" cellspacing="25" cellpadding="3">
+						<colgroup>
+							<col id="dw-gridcolumn-61"/>
+							<col id="dw-gridcolumn-59"/>
+						</colgroup>
+
+						<tbody>
+							<iscomment> Section: Connection and Sync </iscomment>
+							<tr class="dw-body-row section-background">
+								<td class="dw-body section-inner-text" colspan="4">
+									<div>
+										<p>
+											${Resource.msg('page.setting.section_testcon.info_1', 'avatax_constant', 'Manage transactions and test your connection to Avalara\'s API services. To review the authentication credentials, go to   ')}<span class="no-wrap">${Resource.msg('page.setting.section_testcon.info_5', 'avatax_constant', 'Administration > Operations > Services.')}</span>
+										</p>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td colspan='3'>
+								<div class="no-wrap">
+									<button type="button"
+										name="Connect to Sandbox" id="test-con-btn-sbx" class="button test-con-btn-sbx"
+										value="Connect to Sandbox" data-url="${URLUtils.https('AVSettings-GetSubscriptions')}" data-btnenv="Sandbox">
+											Connect to Sandbox
+									</button>
+									<button type="button"
+										name="Connect to Production" id="test-con-btn-prod" class="button test-con-btn-prod"
+										value="Connect to Production" data-url="${URLUtils.https('AVSettings-GetSubscriptions')}" data-btnenv="Production">
+											Connect to Production
+									</button>
+									<button type="button"
+										name="Sync" id="sync-btn" class="button sync-btn"
+										value="Sync" data-url="${URLUtils.https('AVSettings-Sync')}">Sync</button><i class="fa fa-info-circle info-circle" title="Syncs Avalara settings to cartridge configurations in Salesforce B2C Commerce."></i>
+									
+									<isif condition="${pdict.settings.lastSyncString != null}">
+										<span id="lastsync" class="lastsync">Last synced on <b>${pdict.settings.lastSyncString}</b></span>
+									</isif>
+									</br></br></br>
+
+									<p id="message" class="message allow-wrap"></p>
+									</div>
+								</td>
+							</tr>
+							
+							<iscomment> Section: Avatax Options </iscomment>
+							<tr class="dw-body-row section-background">
+								<td class="dw-body section-inner-text" colspan="4">
+									<div>
+										<p class='section-inner-text-header'>${Resource.msg('page.setting.sub_section_1.title', 'avatax_constant', 'Avalara options')}</p>
+										<p>${Resource.msg('page.setting.sub_section_1.d1', 'avatax_constant', 'Check the importer of records, permanent establishment, and nexus setup in your Avalara account.')}</p>
+										<p><a href="${URLUtils.staticURL('/avataxObjectMapping.html')}" target="_blank">${Resource.msg('page.setting.sub_section_1.d3', 'avatax_constant', 'Mapped fields reporting tool')}</a></p>
+									</div>
+								</td>
+							</tr>
+							
+							<iscomment> Section: Cross Border Calculation </iscomment>
+							<tr class="dw-body-row section-background">
+								<td class="dw-body section-inner-text" colspan="4">
+									<div>
+										<p class='section-inner-text-header'>
+											${Resource.msg('page.setting.sub_section_2.title', 'avatax_constant', 'Customs duty & import tax')}
+										</p>
+										<p>${Resource.msg('page.setting.sub_section_2.info', 'avatax_constant', 'Supported only for net price amount and not gross amount.')}</p>
+									</div>
+								</td>
+							</tr>
+							<iscomment> Taxation Policy </iscomment>
+							<tr class="dw-body-row section-background">
+								<td class="dw-body section-inner-text">
+									<div>
+										<span class='input-label'
+											title="Customs duty & import tax is enabled if the taxation policy of the store is set to ‘Net’.">
+											${Resource.msg('page.setting.input.taxationpolicy', 'avatax_constant', 'Taxation policy')}
+											<span class='taxationpolicy-info'>
+												${Resource.msg('page.setting.input.taxationpolicy_info', 'avatax_constant', '(Value derived from site settings)')}
+											</span>
+										</span>
+									</div>
+								</td>
+								<td class="dw-body section-inner-text">
+									<div>
+										<select disabled title="Value derived from current site settings"
+											id="select-taxationpolicy" class="select-taxationpolicy">
+											<option value="net" <isprint value="${dw.order.TaxMgr.taxationPolicy === dw.order.TaxMgr.TAX_POLICY_NET ? 'selected=selected' : ''}">>
+												${Resource.msg('page.setting.input.taxationpolicy_net', 'avatax_constant', 'Net')}
+											</option>
+											<option value="gross" <isprint value="${dw.order.TaxMgr.taxationPolicy === dw.order.TaxMgr.TAX_POLICY_NET ? '' : 'selected=selected'}">>
+												${Resource.msg('page.setting.input.taxationpolicy_gross', 'avatax_constant', 'Gross')}
+											</option>
+										</select>
+										<br>
+										<span class='taxationpolicy-warning'>
+											${Resource.msg('page.setting.input.taxationpolicy_gross_warning', 'avatax_constant', 'Customs duty & import tax is enabled if the taxation policy of the store is set to \'Net\'.')}
+										</span>
+									</div>
+								</td>
+							</tr>
+							
+
+						</tbody>
+					</table>
+				</form>
+			</div>
+			</div>
+
+			<iscomment> Test service section </iscomment>
+			<div id="fragment-3">
+				<table id="test-services-table" class="test-services-table"  cellspacing="2" cellpadding="1">
+					<colgroup>
+						<col id="dw-gridcolumn-61"/>
+						<col id="dw-gridcolumn-59"/>
+						<col id="dw-gridcolumn-61"/>
+					</colgroup>
+
+					<tbody>
+						<iscomment> Void Transaction </iscomment>
+						<tr>
+							<td>
+								<div>
+									<span class='input-label' title="Voids a transaction in Avalara">
+										${Resource.msg('page.setting.input.voidtransaction', 'avatax_constant', 'Void transaction')}
+									</span>
+								</div>
+							</td>
+							<td>
+								<input type="text" name="order-no" id="void-order-no" class="void-order-no" placeholder="Order No." />
+							</td>
+							<td>
+								<button type="button"
+									name="Void" id="void-btn" class="button void-btn" value="Void"
+									data-url="${URLUtils.https('AVSettings-Void')}">
+									${Resource.msg('page.setting.action.voidtransaction', 'avatax_constant', 'Void')}
+								</button>
+
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<div>
+									<span class='input-label' title="Commit transactions to see them in Avalara Reports and Returns.">
+										${Resource.msg('page.setting.input.committransaction', 'avatax_constant', 'Commit transaction')}
+									</span>
+								</div>
+							</td>
+							<td>
+								<input type="text" name="order-no" id="commit-order-no" class="commit-order-no" placeholder="Order No." />
+							</td>
+							<td>
+								<button type="button"
+									name="Commit" id="commit-btn" class="button commit-btn" value="Commit"
+									data-url="${URLUtils.https('AVSettings-Commit')}">
+									${Resource.msg('page.setting.action.committransaction', 'avatax_constant', 'Commit')}
+								</button>
+
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<div>
+									<span class='input-label' title="Validates the shipping address of the order.">
+										${Resource.msg('page.setting.input.addressvalidation', 'avatax_constant', 'Validate address')}
+									</span>
+								</div>
+							</td>
+							<td>
+								<input type="text" name="order-no" id="validate-order-no" class="validate-order-no"
+									placeholder="Order No." />
+							</td>
+							<td>
+								<button type="button"
+									name="Validate" id="validate-btn" class="button validate-btn" value="Validate"
+									data-url="${URLUtils.https('AVSettings-Validate')}">
+									${Resource.msg('page.setting.action.validate', 'avatax_constant', 'Validate')}
+								</button>
+
+							</td>
+						</tr>
+						<tr>
+							<td colspan='3'>
+								<p id="transaction-msg" class="transaction-msg">
+									${Resource.msg('page.setting.section_testcon.action_info', 'avatax_constant', 'Enter order number to test above features.')}
+								</p>
+
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<span>${Resource.msg('page.setting.input.serviceresponse', 'avatax_constant', 'Service response')}</span>
+							</td>
+							<td colspan='2'>
+								<textarea id="response-json">
+								</textarea>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div id="business-licenses-div">
+				<div id="business-tabs" class="tabs">
+					<ul>
+						<li>
+							<a href="#bl-register"><span>${Resource.msg('page.setting.businesslicenses.tab.register', 'avatax_constant', 'Register for sales tax')}</span></a>
+						</li>
+						<li>
+							<a href="#bl-status"><span>${Resource.msg('page.setting.businesslicenses.tab.status', 'avatax_constant', 'View registration status')}</span></a>
+						</li>
+					</ul>
+
+					<div id="bl-register">
+						<div class="bl-panel bl-panel-primary">
+							<p>${Resource.msg('page.setting.businesslicenses.card1.desc', 'avatax_constant', 'Initiate your sales tax registrations with Avalara.')}</p>
+							<a class="bl-button-primary" href="${pdict.businessLicensesRegisterUrl}" target="_blank" rel="noopener noreferrer">${Resource.msg('page.setting.businesslicenses.card1.cta', 'avatax_constant', 'Purchase registrations')}</a>
+						</div>
+					</div>
+
+					<div id="bl-status">
+						<div class="bl-panel bl-panel-primary">
+							<p>${Resource.msg('page.setting.businesslicenses.card2.desc', 'avatax_constant', 'Check the status of your sales tax registrations.')}</p>
+							<a class="bl-button-primary" href="${pdict.businessLicensesStatusUrl}" target="_blank" rel="noopener noreferrer">${Resource.msg('page.setting.businesslicenses.card2.cta', 'avatax_constant', 'View registration status')}</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<p style="margin: 8px 0 0 4px; font-size: 11px; color: #666;">
+		Avalara connector version: 1.0.3
+	</p>
+
+
+	<div id="dummy-div">
+		<!-- Placeholder -->
+	</div>
+
+
+</isdecorate>
+
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/notify/0.4.2/notify.min.js"></script>
+<script src="${URLUtils.staticURL('/js/settingsui.js')}"></script>
