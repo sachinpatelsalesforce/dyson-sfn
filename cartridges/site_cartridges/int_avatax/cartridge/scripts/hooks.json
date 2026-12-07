@@ -1,0 +1,16 @@
+{
+  "hooks": [
+    {
+      "name": "sfcc.app.tax.calculate",
+      "script": "./hooks/calculate.js"
+    },
+    {
+      "name": "sfcc.app.tax.commit",
+      "script": "./hooks/commit.js"
+    },
+    {
+      "name": "sfcc.app.tax.cancel",
+      "script": "./hooks/cancel.js"
+    }
+  ]
+}

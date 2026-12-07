@@ -1,0 +1,54 @@
+.main-area {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}
+
+.customers-table {
+    border-collapse: collapse; /* Collapse borders */
+    width: 100%; /* Full-width */
+    border: 1px solid #ddd; /* Add a grey border */
+    text-align: center;
+    border-collapse: collapse;
+    margin-top: 2rem;
+}
+/* .customers-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+} */
+
+.customers-table th,
+.customers-table td {
+    border: 1px solid #eaeaea;
+    padding: 8px 2px 8px 2px;
+    text-align: center;
+}
+
+div.DataTables_sort_wrapper {
+    text-transform: uppercase;
+}
+
+a.customer-id {
+    font-weight: bold;
+}
+
+.ui-widget-header {
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.ui-corner-all {
+    border-radius: 0;
+}
+
+.ui-dialog {
+    padding: 0;
+}
+
+.ui-dialog-titlebar.ui-widget-header {
+    background: #54585a;
+    color: #fff;
+}
+
+.ui-tooltip {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    border-radius: 1px;
+    font-size: 1.34rem;
+}
